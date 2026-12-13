@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construction Material Prices · TPSO</title>
+<style>
+:root{--bg:#f6f5f2;--panel:#fff;--ink:#1d2321;--muted:#6b7370;--line:#e3e1dc;--accent:#1f6f5c;--warn:#9a3b1e;--row:#faf9f7;--head:#f1efea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Leelawadee UI","Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px}
+header{padding-top:20px;padding-bottom:6px}
+nav{display:flex;gap:4px;margin-bottom:14px}
+nav a{padding:6px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:13.5px;border:1px solid transparent}
+nav a:hover{color:var(--ink);border-color:var(--line)}
+nav a.on{background:var(--ink);color:#fff}
+h1{font-size:22px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);font-size:13.5px}
+main{padding-top:16px;padding-bottom:48px}
+.query{display:grid;grid-template-columns:2fr 1.3fr 1fr auto;gap:12px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+select,input{width:100%;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit;color:inherit}
+select:focus,input:focus{outline:2px solid rgba(31,111,92,.3);border-color:var(--accent)}
+button{height:40px;padding:0 20px;border:0;border-radius:7px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+button.secondary{background:#fff;color:var(--accent);border:1px solid var(--line)}
+button:disabled{opacity:.55;cursor:default}
+.status{margin:14px 2px;font-size:13.5px;color:var(--muted);min-height:20px}
+.status.error{color:var(--warn)}
+.results{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.toolbar{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.toolbar .title{font-weight:600;margin-right:auto}
+.toolbar .title small{font-weight:400;color:var(--muted);margin-left:6px}
+.toolbar input{width:260px;height:34px}
+.toolbar button{height:34px;padding:0 12px;font-size:13.5px}
+.scroll{max-height:68vh;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:var(--head);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap}
+th[aria-sort] .arr{color:var(--ink)}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even){background:var(--row)}
+tbody tr:hover{background:#eef4f1}
+.code{color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:nowrap}
+.empty{padding:44px;text-align:center;color:var(--muted)}
+details{margin-top:14px;font-size:13px;color:var(--muted)}
+pre{background:#1d2321;color:#d9e2de;padding:12px;border-radius:8px;overflow:auto;max-height:320px;font-size:12px}
+footer{margin-top:18px;font-size:12px;color:var(--muted)}
+[hidden]{display:none!important}
+@media (max-width:760px){
+  header,main{padding-left:16px;padding-right:16px}
+  .query{grid-template-columns:1fr 1fr}.query .wide{grid-column:1/-1}
+  .toolbar input{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav><a href="index.html" class="on">ราคาวัสดุก่อสร้าง · Material prices</a><a href="labor.html">ค่าแรงงาน ว 480 · Labor rates</a></nav>
+  <h1>Construction material prices</h1>
+  <p>Monthly prices by province from the Trade Policy and Strategy Office (TPSO), Ministry of Commerce · ราคาวัสดุก่อสร้างรายจังหวัด</p>
+</header>
+<main>
+  <form class="query" id="form">
+    <div class="wide">
+      <label for="province">Province · จังหวัด</label>
+      <select id="province" disabled><option>Loading provinces…</option></select>
+      <input id="provinceCode" type="text" inputmode="numeric" placeholder="Province code, e.g. 14" hidden>
+    </div>
+    <div>
+      <label for="month">Month · เดือน</label>
+      <select id="month"></select>
+    </div>
+    <div>
+      <label for="year">Year · ปี (พ.ศ.)</label>
+      <select id="year"></select>
+    </div>
+    <div class="wide-sm">
+      <button type="submit" id="go">Get prices</button>
+    </div>
+  </form>
+
+  <div class="status" id="status" role="status"></div>
+
+  <section class="results" id="results" hidden>
+    <div class="toolbar">
+      <div class="title" id="resultTitle"></div>
+      <input id="filter" type="search" placeholder="Filter materials… ค้นหา">
+      <button class="secondary" id="csv" type="button">Download CSV</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th data-k="commodityCode">Code <span class="arr"></span></th>
+          <th data-k="commodityNameTH">Material · รายการ <span class="arr"></span></th>
+          <th data-k="unitName">Unit · หน่วย <span class="arr"></span></th>
+          <th data-k="priceCur" class="num">Price · ราคา <span class="arr"></span></th>
+          <th data-k="priceVAT" class="num">Price incl. VAT <span class="arr"></span></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden></div>
+    </div>
+  </section>
+
+  <details id="rawBox" hidden>
+    <summary>Raw API response</summary>
+    <pre id="raw"></pre>
+  </details>
+
+  <footer>Data: TPSO open API — POST https://index-api.tpso.go.th/OpenApi/CmiPrice/Month. Prices in Thai baht.</footer>
+</main>
+
+<script>
+// When opened via server.py the API is same-origin; when opened as a file, talk to the local server.
+const API = location.protocol.startsWith('http') ? '' : 'http://localhost:8000';
+const MONTHS = [['January','มกราคม'],['February','กุมภาพันธ์'],['March','มีนาคม'],['April','เมษายน'],['May','พฤษภาคม'],['June','มิถุนายน'],['July','กรกฎาคม'],['August','สิงหาคม'],['September','กันยายน'],['October','ตุลาคม'],['November','พฤศจิกายน'],['December','ธันวาคม']];
+const $ = id => document.getElementById(id);
+const el = { form:$('form'), province:$('province'), code:$('provinceCode'), month:$('month'), year:$('year'), go:$('go'),
+  status:$('status'), results:$('results'), title:$('resultTitle'), filter:$('filter'), csv:$('csv'),
+  tbody:$('tbody'), empty:$('empty'), rawBox:$('rawBox'), raw:$('raw') };
+
+let rows = [], sortKey = null, sortDir = 1, lastQuery = null, useCodeInput = false;
+
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem('tpso.'+k)); } catch { return null; } },
+  set(k,v){ try { localStorage.setItem('tpso.'+k, JSON.stringify(v)); } catch {} }
+};
+
+function setStatus(msg, isError=false){ el.status.textContent = msg; el.status.classList.toggle('error', isError); }
+
+async function api(path, opts){
+  let res;
+  try { res = await fetch(API + path, opts); }
+  catch { throw new Error('Cannot reach the local server. Start it with start.bat (or "python server.py") and open http://localhost:8000'); }
+  const text = await res.text();
+  let json; try { json = JSON.parse(text); } catch { json = null; }
+  if (!res.ok) throw new Error((json && (json.error || json.message || json.title)) || `HTTP ${res.status}: ${text.slice(0,200)}`);
+  if (json === null) throw new Error('TPSO returned a non-JSON response: ' + text.slice(0,200));
+  return json;
+}
+
+// The API may wrap payloads ({data: ...}); unwrap defensively.
+function unwrap(j){ return (j && typeof j === 'object' && !Array.isArray(j) && j.data !== undefined && j.data !== null) ? j.data : j; }
+function firstArray(j, depth=0){
+  if (Array.isArray(j)) return j;
+  if (!j || typeof j !== 'object' || depth > 3) return [];
+  for (const k of ['data','items','result','results','records']) if (Array.isArray(j[k])) return j[k];
+  for (const v of Object.values(j)) { const a = firstArray(v, depth+1); if (a.length) return a; }
+  return [];
+}
+
+function parseMaster(j){
+  const root = unwrap(j) || {};
+  const list = Array.isArray(root) ? root : (root.types || root.type || root.provinces || []);
+  const provinces = (Array.isArray(list) ? list : []).map(p => ({
+    code: String(p.code ?? p.id ?? p.typeCode ?? ''),
+    name: String(p.name ?? p.nameTH ?? p.typeName ?? p.code ?? '')
+  })).filter(p => p.code);
+  const periods = [];
+  const collect = a => Array.isArray(a) && a.forEach(x => { if (!x.periodType || String(x.periodType).toLowerCase() === 'month') periods.push(x); });
+  collect(root.dataAvailablePeriods);
+  (Array.isArray(list) ? list : []).forEach(p => collect(p.dataAvailablePeriods));
+  let latest = null, earliest = null;
+  for (const p of periods) {
+    const e = (+p.endYear)*12 + (+p.endPeriod), s = (+p.startYear)*12 + (+p.startPeriod);
+    if (p.endYear && (!latest || e > latest.v)) latest = { v:e, year:+p.endYear, month:+p.endPeriod };
+    if (p.startYear && (!earliest || s < earliest.v)) earliest = { v:s, year:+p.startYear, month:+p.startPeriod };
+  }
+  return { provinces, latest, earliest };
+}
+
+function fillYears(fromBE, toBE, selected){
+  el.year.innerHTML = '';
+  for (let y = toBE; y >= fromBE; y--) el.year.add(new Option(`${y} (${y-543})`, y, false, y === selected));
+}
+
+function fillMonths(selected){
+  el.month.innerHTML = '';
+  MONTHS.forEach(([en, th], i) => el.month.add(new Option(`${i+1} · ${en} (${th})`, i+1, false, i+1 === selected)));
+}
+
+async function init(){
+  const nowBE = new Date().getFullYear() + 543;
+  const saved = store.get('query') || {};
+  fillMonths(saved.month || new Date().getMonth() + 1);
+  fillYears(nowBE - 10, nowBE, saved.year || nowBE);
+  setStatus('Loading province list from TPSO…');
+  try {
+    const m = parseMaster(await api('/api/master'));
+    if (!m.provinces.length) throw new Error('Province list was empty');
+    m.provinces.sort((a,b) => a.name.localeCompare(b.name, 'th'));
+    el.province.innerHTML = '';
+    m.provinces.forEach(p => el.province.add(new Option(`${p.name}`, p.code, false, p.code === saved.type)));
+    el.province.disabled = false;
+    if (m.latest) {
+      const from = m.earliest ? Math.min(m.earliest.year, m.latest.year) : m.latest.year - 10;
+      const yr = saved.year && saved.year >= from && saved.year <= m.latest.year ? saved.year : m.latest.year;
+      fillYears(from, Math.max(m.latest.year, from), yr);
+      if (!saved.month) fillMonths(m.latest.month);
+      setStatus(`${m.provinces.length} provinces loaded. Latest data available: ${MONTHS[m.latest.month-1][0]} ${m.latest.year} (${m.latest.year-543}).`);
+    } else {
+      setStatus(`${m.provinces.length} provinces loaded.`);
+    }
+  } catch (err) {
+    useCodeInput = true;
+    el.province.hidden = true;
+    el.code.hidden = false;
+    el.code.value = saved.type || '';
+    setStatus(`Couldn't load the province list (${err.message}). You can still type a TPSO province code.`, true);
+  }
+}
+
+function provinceName(){
+  if (useCodeInput) return `Province code ${el.code.value.trim()}`;
+  const o = el.province.selectedOptions[0];
+  return o ? o.textContent : '';
+}
+
+async function fetchPrices(ev){
+  ev && ev.preventDefault();
+  const type = (useCodeInput ? el.code.value : el.province.value).trim();
+  const month = +el.month.value, year = +el.year.value;
+  if (!type) { setStatus('Choose a province first.', true); return; }
+  store.set('query', { type, month, year });
+  el.go.disabled = true;
+  setStatus(`Fetching prices for ${provinceName()}, ${MONTHS[month-1][0]} ${year}…`);
+  try {
+    const body = { year, month, type: /^\d+$/.test(type) ? Number(type) : type };
+    const j = await api('/api/prices', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) });
+    el.raw.textContent = JSON.stringify(j, null, 2).slice(0, 200000);
+    el.rawBox.hidden = false;
+    rows = firstArray(j).map(r => ({
+      commodityCode: r.commodityCode ?? '', commodityNameTH: r.commodityNameTH ?? r.commodityName ?? '',
+      unitName: r.unitName ?? '', priceCur: num(r.priceCur), priceVAT: num(r.priceVAT), typeName: r.typeName ?? ''
+    }));
+    lastQuery = { type, month, year, name: provinceName() };
+    sortKey = null; sortDir = 1; el.filter.value = '';
+    render();
+    el.results.hidden = false;
+    if (rows.length) setStatus(`${rows.length.toLocaleString()} items found.`);
+    else setStatus(j && j.message ? `No data: ${j.message}` : 'No prices returned for this province and month. TPSO may not have published them yet — try an earlier month.', !rows.length);
+  } catch (err) {
+    setStatus(err.message, true);
+  } finally {
+    el.go.disabled = false;
+  }
+}
+
+function num(v){ if (v === null || v === undefined || v === '') return null; const n = Number(v); return isFinite(n) ? n : null; }
+const fmt = n => n === null ? '–' : n.toLocaleString('th-TH', { minimumFractionDigits:2, maximumFractionDigits:2 });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function visibleRows(){
+  const q = el.filter.value.trim().toLowerCase();
+  let out = q ? rows.filter(r => `${r.commodityCode} ${r.commodityNameTH} ${r.unitName}`.toLowerCase().includes(q)) : rows.slice();
+  if (sortKey) out.sort((a,b) => {
+    const x = a[sortKey], y = b[sortKey];
+    if (x === null || x === '') return 1; if (y === null || y === '') return -1;
+    return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'th', { numeric:true })) * sortDir;
+  });
+  return out;
+}
+
+function render(){
+  const list = visibleRows();
+  const q = lastQuery;
+  el.title.innerHTML = `${esc(q.name)} · ${MONTHS[q.month-1][0]} ${q.year} <small>${list.length.toLocaleString()} of ${rows.length.toLocaleString()} items</small>`;
+  el.tbody.innerHTML = list.map(r => `<tr><td class="code">${esc(r.commodityCode)}</td><td>${esc(r.commodityNameTH)}</td><td>${esc(r.unitName)}</td><td class="num">${fmt(r.priceCur)}</td><td class="num">${fmt(r.priceVAT)}</td></tr>`).join('');
+  el.empty.hidden = list.length > 0;
+  el.empty.textContent = rows.length ? 'No materials match your filter.' : 'No prices for this selection.';
+  el.csv.disabled = !list.length;
+  document.querySelectorAll('th[data-k]').forEach(th => {
+    const on = th.dataset.k === sortKey;
+    th.toggleAttribute('aria-sort', on);
+    if (on) th.setAttribute('aria-sort', sortDir > 0 ? 'ascending' : 'descending');
+    th.querySelector('.arr').textContent = on ? (sortDir > 0 ? '▲' : '▼') : '';
+  });
+}
+
+function downloadCsv(){
+  const list = visibleRows();
+  const cell = v => { const s = v === null ? '' : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s; };
+  const lines = [['Province','Year (BE)','Month','Code','Material','Unit','Price','Price incl. VAT'].join(',')]
+    .concat(list.map(r => [lastQuery.name, lastQuery.year, lastQuery.month, r.commodityCode, r.commodityNameTH, r.unitName, r.priceCur, r.priceVAT].map(cell).join(',')));
+  const blob = new Blob(['﻿' + lines.join('\r\n')], { type:'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `tpso-prices-${lastQuery.type}-${lastQuery.year}-${String(lastQuery.month).padStart(2,'0')}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+el.form.addEventListener('submit', fetchPrices);
+el.filter.addEventListener('input', render);
+el.csv.addEventListener('click', downloadCsv);
+document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click', () => {
+  if (!lastQuery) return;
+  if (sortKey === th.dataset.k) sortDir = -sortDir; else { sortKey = th.dataset.k; sortDir = 1; }
+  render();
+}));
+init();
+</script>
+</body>
+</html>

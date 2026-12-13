@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บัญชีค่าแรงงาน ว 480 · Labor rates</title>
+<style>
+:root{--bg:#f6f5f2;--panel:#fff;--ink:#1d2321;--muted:#6b7370;--line:#e3e1dc;--accent:#1f6f5c;--warn:#9a3b1e;--row:#faf9f7;--head:#f1efea;--sec:#e8f0ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Leelawadee UI","Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px}
+header{padding-top:20px;padding-bottom:6px}
+nav{display:flex;gap:4px;margin-bottom:14px}
+nav a{padding:6px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:13.5px;border:1px solid transparent}
+nav a:hover{color:var(--ink);border-color:var(--line)}
+nav a.on{background:var(--ink);color:#fff}
+h1{font-size:22px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);font-size:13.5px}
+header a{color:var(--accent)}
+main{padding-top:16px;padding-bottom:48px}
+.query{display:grid;grid-template-columns:2fr 1.4fr auto;gap:12px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+select,input{width:100%;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit;color:inherit}
+select:focus,input:focus{outline:2px solid rgba(31,111,92,.3);border-color:var(--accent)}
+button{height:40px;padding:0 16px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.55;cursor:default}
+.status{margin:14px 2px;font-size:13.5px;color:var(--muted);min-height:20px}
+.status.error{color:var(--warn)}
+.results{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.toolbar{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.toolbar .count{margin-right:auto}
+.toolbar button{height:32px;padding:0 12px;font-size:13px}
+.scroll{max-height:70vh;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;z-index:1;background:var(--head);font-size:12px;letter-spacing:.02em;color:var(--muted);white-space:nowrap}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.num{font-weight:600}
+td.code{color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:nowrap}
+td.unit{white-space:nowrap}
+td.note{color:var(--muted);font-size:13px}
+td.pg{color:var(--muted);font-size:12px;text-align:center}
+td.pg a{color:inherit}
+tr.item:hover{background:#eef4f1}
+tr.sec td{background:var(--sec);font-weight:600}
+tr.sec.l1 td{background:#1f6f5c;color:#fff;font-size:15px}
+tr.sec.l1 td.code,tr.sec.l1 td.note,tr.sec.l1 td.pg,tr.sec.l1 td.pg a{color:#d9ebe4}
+tr.txt td{font-weight:600;color:#3b4542}
+.ctx{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-bottom:2px}
+mark{background:#fde9a8;color:inherit;border-radius:2px}
+.empty{padding:44px;text-align:center;color:var(--muted)}
+footer{margin-top:18px;font-size:12px;color:var(--muted)}
+footer a{color:var(--accent)}
+[hidden]{display:none!important}
+@media (max-width:760px){
+  header,main{padding-left:16px;padding-right:16px}
+  .query{grid-template-columns:1fr}
+  td.note,th.note{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav><a href="index.html">ราคาวัสดุก่อสร้าง · Material prices</a><a href="labor.html" class="on">ค่าแรงงาน ว 480 · Labor rates</a></nav>
+  <h1>บัญชีค่าแรงงาน/ดำเนินการ สำหรับถอดแบบคำนวณราคากลางงานก่อสร้าง</h1>
+  <p>หนังสือกรมบัญชีกลาง ด่วนที่สุด ที่ กค 0433.2/ว 480 ลงวันที่ 26 มิถุนายน 2569 ·
+     <a href="https://www.moc.go.th/file/get/1.20260629d28b26cd8fba8f03f81b7fe921e2c9ce092923.pdf" target="_blank" rel="noopener">ต้นฉบับ PDF</a></p>
+</header>
+<main>
+  <div class="query">
+    <div>
+      <label for="q">ค้นหา · Search</label>
+      <input id="q" type="search" placeholder="เช่น เสาเข็ม 0.22, THW 2.5, ฝ้าเพดาน, ทาสี" autocomplete="off" disabled>
+    </div>
+    <div>
+      <label for="cat">หมวดงาน · Category</label>
+      <select id="cat" disabled><option value="">ทุกหมวด · All</option></select>
+    </div>
+    <div><button id="csv" type="button" disabled>Download CSV</button></div>
+  </div>
+
+  <div class="status" id="status" role="status">กำลังโหลด…</div>
+
+  <section class="results" id="results" hidden>
+    <div class="toolbar">
+      <span class="count" id="count"></span>
+      <button id="reload" type="button" title="Download and read the PDF again">โหลดใหม่จากต้นฉบับ</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>ลำดับที่</th><th>รายการ</th><th>หน่วย</th><th class="num">ค่าแรง/หน่วย (บาท)</th><th class="note">หมายเหตุ</th><th title="หน้าใน PDF ต้นฉบับ">หน้า</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden></div>
+    </div>
+  </section>
+
+  <footer>
+    ตารางนี้อ่านจากไฟล์ PDF ต้นฉบับโดยอัตโนมัติ ก่อนใช้ในเอกสารราชการ โปรดตรวจกับต้นฉบับ (คอลัมน์ “หน้า” คือเลขหน้าใน PDF) ·
+    This table is read automatically from the official PDF; check against the original (the “หน้า” column is the PDF page) before official use.
+  </footer>
+</main>
+
+<script>
+const API = location.protocol.startsWith('http') ? '' : 'http://localhost:8000';
+const PDF_URL = 'https://www.moc.go.th/file/get/1.20260629d28b26cd8fba8f03f81b7fe921e2c9ce092923.pdf';
+const CACHE_KEY = 'w480.rows.v1';
+const $ = id => document.getElementById(id);
+const el = { q:$('q'), cat:$('cat'), csv:$('csv'), status:$('status'), results:$('results'), count:$('count'), reload:$('reload'), tbody:$('tbody'), empty:$('empty') };
+let ROWS = [], ITEMS = [];
+
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+function setStatus(msg, isError=false){ el.status.textContent = msg; el.status.classList.toggle('error', isError); }
+
+// ---- Read the ว 480 table out of the PDF ---------------------------------------
+// The PDF's heading font encodes "า" as "ำ", and its body fonts drop the circle of "ำ" (so "จำนวน" reads "จานวน").
+// fixThai() undoes both using the specific words that occur in this document.
+async function parseW480(doc){
+  const RULES = [[/จานวน/g,'จำนวน'],[/ทาความ/g,'ทำความ'],[/ทาโครง/g,'ทำโครง'],[/สาเร็จ/g,'สำเร็จ'],[/(?<!ห)น้า/g,'น้ำ'],[/ต่า(?![งน])/g,'ต่ำ'],[/ชาระ/g,'ชำระ'],[/จาหน่าย/g,'จำหน่าย'],[/ลาดับ/g,'ลำดับ'],[/ดาเนิน/g,'ดำเนิน'],[/สาหรับ/g,'สำหรับ'],[/กาหนด/g,'กำหนด'],[/คานวณ/g,'คำนวณ'],[/เหล็กดา(?=$|[\s)])/g,'เหล็กดำ']];
+  const fixThai = (s, head) => { if (head) s = s.replace(/ำ/g, 'า'); for (const [a, b] of RULES) s = s.replace(a, b); return s; };
+  const clean = s => s.replace(/\s+/g, ' ').replace(/(\d)\.\s+(\d)/g, '$1.$2').replace(/\s+\./g, '.').replace(/\s*\/\s*/g, '/').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').trim();
+  const isNum = s => /^[\d,]+(\.\d+)?$/.test(s);
+  const rows = [];
+  for (let pn = 1; pn <= doc.numPages; pn++) {
+    const tc = await (await doc.getPage(pn)).getTextContent();
+    const raw = tc.items.filter(i => i.str && i.str.trim());
+    const hdrList = raw.find(i => /^ร[ำา]ยก[ำา]ร$/.test(i.str.trim()));
+    const hdrNo = raw.find(i => /^ล[ำา]ดับที่$/.test(i.str.trim()));
+    if (!hdrList || !hdrNo) continue;
+    const headFont = hdrList.fontName;
+    const its = raw.map(i => ({ s: fixThai(i.str, i.fontName === headFont), x: i.transform[4], y: i.transform[5], w: i.width, head: i.fontName === headFont }));
+    const hy = hdrList.transform[5];
+    const hdr = its.filter(i => Math.abs(i.y - hy) < 12);
+    const unitH = hdr.find(i => i.s.trim() === 'หน่วย' && Math.abs(i.y - hy) < 3 && i.x > hdrList.transform[4]);
+    const rateH = hdr.find(i => i.s.trim() === 'ค่าแรง');
+    const noteH = hdr.find(i => i.s.trim() === 'หมายเหตุ');
+    if (!unitH || !rateH) continue;
+    const rateEnd = Math.max(...hdr.filter(i => i.x >= rateH.x - 2 && i.x < (noteH ? noteH.x : 1e9) - 5).map(i => i.x + i.w));
+    const B = { code: hdrNo.transform[4] + hdrNo.width + 4, unit: unitH.x - 6, rate: rateH.x - 4, note: rateEnd + 3 };
+    const groups = [];
+    for (const i of its.filter(i => i.y < hy - 10)) { const g = groups.find(g => Math.abs(g.y - i.y) < 3.5); if (g) g.items.push(i); else groups.push({ y: i.y, items: [i] }); }
+    groups.sort((a, b) => b.y - a.y);
+    for (const g of groups) {
+      g.items.sort((a, b) => a.x - b.x);
+      if (clean(g.items.map(i => i.s).join(' ')).includes('สิ่งที่ส่งมาด้วยตามหนังสือ')) continue;
+      const col = { code: [], text: [], unit: [], rate: [], note: [] };
+      for (const i of g.items) {
+        const c = i.x < B.code && /^[\d.]+$/.test(i.s.trim()) ? 'code' : i.x < B.unit ? 'text' : i.x < B.rate ? 'unit' : i.x < B.note ? 'rate' : 'note';
+        col[c].push(i);
+      }
+      const j = a => clean(a.map(i => i.s).join(' '));
+      const r = { p: pn, code: j(col.code).replace(/\.$/, ''), text: j(col.text), unit: j(col.unit), rate: j(col.rate), note: j(col.note) };
+      if (r.rate && !isNum(r.rate)) { r.text = clean(g.items.filter(i => !col.code.includes(i)).map(i => i.s).join(' ')); r.unit = r.rate = r.note = ''; }
+      else if (r.unit && !r.rate) { r.text = clean(r.text + ' ' + r.unit); r.unit = ''; }
+      const prev = rows[rows.length - 1];
+      if (!r.code && !r.text && !r.rate && !r.unit && r.note && prev && prev.p === pn) { prev.note = clean(prev.note + ' ' + r.note); continue; }
+      rows.push(r);
+    }
+  }
+  const path = []; let sub = '', label = '';
+  for (const r of rows) {
+    r.rateNum = r.rate ? Number(r.rate.replace(/,/g, '')) : null;
+    if (r.code && !r.rate) { const lvl = r.code.split('.').length; path.length = lvl - 1; path[lvl - 1] = r.code + ' ' + r.text; sub = label = ''; r.kind = 'section'; r.level = lvl; }
+    else if (r.rate) {
+      r.kind = 'item';
+      if (!r.text) r.full = label;
+      else if (r.text.startsWith('(') && label) { label = label + ' ' + r.text; r.full = label; }
+      else { label = r.text; r.full = r.text; }
+    }
+    else { r.kind = 'text'; sub = r.text; label = ''; }
+    r.cat = path[0] ? path[0].split(' ')[0] : '';
+    r.ctx = [...path.filter(Boolean), r.kind === 'item' && sub ? sub : ''].filter(Boolean).join(' › ');
+  }
+  return rows;
+}
+
+async function loadFromPdf(){
+  setStatus('กำลังดาวน์โหลดไฟล์ PDF ว 480 จากต้นฉบับ… (Downloading the official PDF)');
+  let pdfjs;
+  try {
+    pdfjs = await import(API + '/vendor/pdfjs/build/pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = API + '/vendor/pdfjs/build/pdf.worker.min.mjs';
+  } catch { throw new Error('Cannot load the PDF reader. Start the app with start.bat and open http://localhost:8000/labor.html'); }
+  let res;
+  try { res = await fetch(API + '/api/w480.pdf'); } catch { throw new Error('Cannot reach the local server. Start it with start.bat.'); }
+  if (!res.ok) { let m = ''; try { m = (await res.json()).error; } catch {} throw new Error(m || `Could not download the PDF (HTTP ${res.status})`); }
+  const buf = await res.arrayBuffer();
+  setStatus('กำลังอ่านตารางจาก PDF… (Reading the table)');
+  const doc = await pdfjs.getDocument({ data: buf, cMapUrl: API + '/vendor/pdfjs/cmaps/', cMapPacked: true, standardFontDataUrl: API + '/vendor/pdfjs/standard_fonts/' }).promise;
+  const rows = await parseW480(doc);
+  const n = rows.filter(r => r.kind === 'item').length;
+  if (n < 1000) throw new Error(`Only ${n} rates were found in the PDF — its layout may have changed. Use the original PDF instead.`);
+  const data = { rows, at: new Date().toISOString() };
+  store.set(CACHE_KEY, data);
+  return data;
+}
+
+async function init(force=false){
+  el.reload.disabled = true;
+  try {
+    const data = (!force && store.get(CACHE_KEY)) || await loadFromPdf();
+    ROWS = data.rows; ITEMS = ROWS.filter(r => r.kind === 'item');
+    el.cat.innerHTML = '<option value="">ทุกหมวด · All</option>';
+    ROWS.filter(r => r.kind === 'section' && r.level === 1).forEach(r => el.cat.add(new Option(`${r.code}. ${r.text}`, r.code)));
+    el.q.disabled = el.cat.disabled = false;
+    el.results.hidden = false;
+    setStatus(`${ITEMS.length.toLocaleString()} รายการค่าแรง · อ่านจาก PDF เมื่อ ${new Date(data.at).toLocaleString('th-TH')}`);
+    render();
+    el.q.focus();
+  } catch (err) {
+    setStatus(err.message, true);
+  } finally { el.reload.disabled = false; }
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const squash = s => String(s).replace(/\s+/g, '').toLowerCase();
+function terms(){ return el.q.value.trim().split(/\s+/).filter(Boolean).map(squash); }
+function highlight(text, ts){
+  let h = esc(text);
+  for (const t of ts) { if (t.length < 2) continue; const re = new RegExp(t.split('').map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*'), 'gi'); h = h.replace(re, m => `<mark>${m}</mark>`); }
+  return h;
+}
+
+let VIEW = [];
+function render(){
+  const ts = terms(), cat = el.cat.value;
+  const pg = p => `<td class="pg"><a href="${PDF_URL}#page=${p}" target="_blank" rel="noopener">${p}</a></td>`;
+  let html = '';
+  if (ts.length) {
+    VIEW = ITEMS.filter(r => (!cat || r.cat === cat) && ts.every(t => squash(`${r.code} ${r.ctx} ${r.full} ${r.unit} ${r.note}`).includes(t)));
+    html = VIEW.map(r => `<tr class="item"><td class="code">${esc(r.code)}</td><td><span class="ctx">${highlight(r.ctx, ts)}</span>${highlight(r.full, ts)}</td><td class="unit">${esc(r.unit)}</td><td class="num">${esc(r.rate)}</td><td class="note">${highlight(r.note, ts)}</td>${pg(r.p)}</tr>`).join('');
+    el.count.textContent = `พบ ${VIEW.length.toLocaleString()} รายการ จาก ${ITEMS.length.toLocaleString()}`;
+  } else {
+    const rows = ROWS.filter(r => !cat || r.cat === cat);
+    VIEW = rows.filter(r => r.kind === 'item');
+    html = rows.map(r => {
+      if (r.kind === 'section') return `<tr class="sec l${r.level === 1 ? 1 : 2}"><td class="code">${esc(r.code)}</td><td colspan="3">${esc(r.text)}</td><td class="note">${esc(r.note)}</td>${pg(r.p)}</tr>`;
+      if (r.kind === 'text') return `<tr class="txt"><td></td><td colspan="3">${esc(r.text)}</td><td class="note">${esc(r.note)}</td>${pg(r.p)}</tr>`;
+      return `<tr class="item" title="${esc(r.full)}"><td class="code">${esc(r.code)}</td><td>${esc(r.text)}</td><td class="unit">${esc(r.unit)}</td><td class="num">${esc(r.rate)}</td><td class="note">${esc(r.note)}</td>${pg(r.p)}</tr>`;
+    }).join('');
+    el.count.textContent = `${VIEW.length.toLocaleString()} รายการค่าแรง`;
+  }
+  el.tbody.innerHTML = html;
+  el.empty.hidden = VIEW.length > 0;
+  el.empty.textContent = 'ไม่พบรายการ · No matching items. รายการที่ไม่มีในบัญชีให้ดูหลักเกณฑ์ท้ายบัญชี (ต้นฉบับ PDF)';
+  el.csv.disabled = !VIEW.length;
+}
+
+function downloadCsv(){
+  const cell = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const lines = [['หมวด/หัวข้อ','ลำดับที่','รายการ','หน่วย','ค่าแรง/หน่วย (บาท)','หมายเหตุ','หน้า PDF'].join(',')]
+    .concat(VIEW.map(r => [r.ctx, r.code, r.full, r.unit, r.rateNum, r.note, r.p].map(cell).join(',')));
+  const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `w480-labor-rates${el.cat.value ? '-cat' + el.cat.value : ''}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+let timer;
+el.q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 150); });
+el.cat.addEventListener('change', render);
+el.csv.addEventListener('click', downloadCsv);
+el.reload.addEventListener('click', () => init(true));
+init();
+</script>
+</body>
+</html>
