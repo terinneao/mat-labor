@@ -21,16 +21,6 @@ Options (both): `--port 8080`, `--no-browser`. app.py also has `--insecure` (onl
 
 Tip (Windows): in File Explorer, click the address bar of this folder, type `cmd`, press Enter, then run the command.
 
-## Deploy on Render (render.com)
-The repo includes `render.yaml` and `package.json`, so Render can run it as a Node web service.
-
-1. Commit and push this folder to GitHub (`terinneao/mat-labor`).
-2. On https://dashboard.render.com choose **New → Blueprint**, pick the `mat-labor` repo, and click **Apply**.
-   (Or **New → Web Service** with: Runtime *Node*, Build command `npm install`, Start command `node app.js`.)
-3. When the deploy finishes, open the `https://<name>.onrender.com` URL. The labor page is at `/labor.html`.
-
-On Render the app listens on `0.0.0.0:$PORT` automatically. On the free plan the service sleeps after
-about 15 minutes without visitors, so the first visit after that takes up to a minute to wake it.
 
 ## Why a local server?
 The TPSO API and the ว 480 PDF can't be fetched directly by a web page from another site (no CORS headers),
