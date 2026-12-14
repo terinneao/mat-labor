@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Construction Material Prices · TPSO</title>
+<title>ราคาวัสดุก่อสร้าง และค่าแรงงาน</title>
 <style>
 :root{--bg:#f6f5f2;--panel:#fff;--ink:#1d2321;--muted:#6b7370;--line:#e3e1dc;--accent:#1f6f5c;--warn:#9a3b1e;--row:#faf9f7;--head:#f1efea}
 *{box-sizing:border-box}
@@ -44,6 +44,7 @@ tbody tr:hover{background:#eef4f1}
 .empty{padding:44px;text-align:center;color:var(--muted)}
 details{margin-top:14px;font-size:13px;color:var(--muted)}
 pre{background:#1d2321;color:#d9e2de;padding:12px;border-radius:8px;overflow:auto;max-height:320px;font-size:12px}
+.credit{margin-top:8px;font-weight:600;color:var(--ink)}
 footer{margin-top:18px;font-size:12px;color:var(--muted)}
 [hidden]{display:none!important}
 @media (max-width:760px){
@@ -55,9 +56,10 @@ footer{margin-top:18px;font-size:12px;color:var(--muted)}
 </head>
 <body>
 <header>
+  <h1>Construction Material Prices and Labor Rates</h1>
   <nav><a href="index.html" class="on">ราคาวัสดุก่อสร้าง · Material prices</a><a href="labor.html">ค่าแรงงาน ว 480 · Labor rates</a></nav>
-  <h1>Construction material prices</h1>
-  <p>Monthly prices by province from the Trade Policy and Strategy Office (TPSO), Ministry of Commerce · ราคาวัสดุก่อสร้างรายจังหวัด</p>
+  <h1>ราคาวัสดุก่อสร้าง</h1>
+  <p>ราคาวัสดุก่อสร้างรายจังหวัด จาก สำนักงานนโยบายและยุทธศาสตร์การค้า (สนค.) กระทรวงพาณิชย์</p>
 </header>
 <main>
   <form class="query" id="form">
@@ -107,7 +109,8 @@ footer{margin-top:18px;font-size:12px;color:var(--muted)}
     <pre id="raw"></pre>
   </details>
 
-  <footer>Data: TPSO open API — POST https://index-api.tpso.go.th/OpenApi/CmiPrice/Month. Prices in Thai baht.</footer>
+  <footer class="credit">Developed by Teerin Saneao
+  </footer>
 </main>
 
 <script>
