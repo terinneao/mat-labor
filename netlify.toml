@@ -1,0 +1,27 @@
+# Netlify: static pages in /public, TPSO API calls in a Netlify Function,
+# large files (the W.480 PDF and the PDF reader library) through Netlify's proxy.
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Official W.480 labor-rate PDF (กค 0433.2/ว 480, 26 มิ.ย. 2569) from moc.go.th
+[[redirects]]
+  from = "/api/w480.pdf"
+  to = "https://www.moc.go.th/file/get/1.20260629d28b26cd8fba8f03f81b7fe921e2c9ce092923.pdf"
+  status = 200
+  force = true
+
+# PDF reader library (pdfjs-dist 5.2.133) served from the same origin
+[[redirects]]
+  from = "/vendor/pdfjs/*"
+  to = "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.2.133/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/vendor/pdfjs/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

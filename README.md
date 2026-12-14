@@ -22,15 +22,30 @@ Options (both): `--port 8080`, `--no-browser`. app.py also has `--insecure` (onl
 Tip (Windows): in File Explorer, click the address bar of this folder, type `cmd`, press Enter, then run the command.
 
 
+## Deploy on Netlify
+Everything Netlify needs is in `netlify.toml`:
+- the pages are published from `public/`
+- `/api/master` and `/api/prices` run as a Netlify Function (`netlify/functions/api.mjs`)
+- `/api/w480.pdf` and `/vendor/pdfjs/*` are passed through Netlify's proxy
+
+Steps:
+1. Commit and push this folder to GitHub (`terinneao/mat-labor`).
+2. On https://app.netlify.com choose **Add new site → Import an existing project → GitHub**, pick `mat-labor`.
+   Leave the build command empty (the settings come from `netlify.toml`) and click **Deploy**.
+3. Open the `https://<name>.netlify.app` address. The labor page is at `/labor.html`.
+
+Note: Netlify Drop (drag-and-drop a folder) does not run functions, so material prices would not load that way — use the GitHub import.
+
 ## Why a local server?
 The TPSO API and the ว 480 PDF can't be fetched directly by a web page from another site (no CORS headers),
 so app.py / app.js serve the pages and forward the requests. Both use only built-in libraries — nothing to install.
 
 ## Files
-- `index.html` – material price page (province/month/year form, sortable table, filter, CSV export)
-- `labor.html` – ว 480 labor-rate page (search, category filter, CSV export)
+- `public/index.html` – material price page (province/month/year form, sortable table, filter, CSV export)
+- `public/labor.html` – ว 480 labor-rate page (search, category filter, CSV export)
 - `app.py` – local server and proxy (Python)
 - `app.js` – the same server (Node.js)
+- `netlify.toml`, `netlify/functions/api.mjs` – Netlify hosting setup
 
 Routes:
 - `GET  /api/master` → `GET  https://index-api.tpso.go.th/OpenApi/CmiPrice/Month/MasterData` (provinces, available months)

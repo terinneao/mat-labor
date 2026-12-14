@@ -74,8 +74,8 @@ async function handle(req, res) {
   if (req.method === 'OPTIONS') return send(res, 204);
 
   if (req.method === 'GET' && Object.prototype.hasOwnProperty.call(PAGES, p)) {
-    try { return send(res, 200, fs.readFileSync(path.join(__dirname, PAGES[p])), 'text/html; charset=utf-8'); }
-    catch { return send(res, 404, errJson(`${PAGES[p]} not found next to app.js`)); }
+    try { return send(res, 200, fs.readFileSync(path.join(__dirname, 'public', PAGES[p])), 'text/html; charset=utf-8'); }
+    catch { return send(res, 404, errJson(`${PAGES[p]} not found in the public folder`)); }
   }
 
   if (req.method === 'GET' && p === '/api/master') {

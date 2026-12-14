@@ -100,10 +100,10 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         if path in PAGES:
             try:
-                with open(os.path.join(HERE, PAGES[path]), "rb") as f:
+                with open(os.path.join(HERE, "public", PAGES[path]), "rb") as f:
                     self._send(200, f.read(), "text/html; charset=utf-8")
             except OSError:
-                self._json_error(404, f"{PAGES[path]} not found next to app.py")
+                self._json_error(404, f"{PAGES[path]} not found in the public folder")
         elif path == "/api/master":
             self._send(*cached_get(UPSTREAM + "/Month/MasterData", 3600))
         elif path == "/api/w480.pdf":
