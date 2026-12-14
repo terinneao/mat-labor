@@ -185,9 +185,9 @@ async function loadFromPdf(){
   try {
     pdfjs = await import(API + '/vendor/pdfjs/build/pdf.min.mjs');
     pdfjs.GlobalWorkerOptions.workerSrc = API + '/vendor/pdfjs/build/pdf.worker.min.mjs';
-  } catch { throw new Error('Cannot load the PDF reader. Start the app with start.bat and open http://localhost:8000/labor.html'); }
+  } catch { throw new Error('Cannot load the PDF reader. Start the app with "python app.py" or "node app.js" and open http://localhost:8000/labor.html'); }
   let res;
-  try { res = await fetch(API + '/api/w480.pdf'); } catch { throw new Error('Cannot reach the local server. Start it with start.bat.'); }
+  try { res = await fetch(API + '/api/w480.pdf'); } catch { throw new Error('Cannot reach the local server. Start it with "python app.py" or "node app.js".'); }
   if (!res.ok) { let m = ''; try { m = (await res.json()).error; } catch {} throw new Error(m || `Could not download the PDF (HTTP ${res.status})`); }
   const buf = await res.arrayBuffer();
   setStatus('กำลังอ่านตารางจาก PDF… (Reading the table)');

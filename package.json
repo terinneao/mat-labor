@@ -1,0 +1,13 @@
+{
+  "name": "mat-labor",
+  "version": "1.0.0",
+  "description": "Thai construction material prices (TPSO) and labor rates (Comptroller General circular W.480)",
+  "private": true,
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

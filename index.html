@@ -111,7 +111,7 @@ footer{margin-top:18px;font-size:12px;color:var(--muted)}
 </main>
 
 <script>
-// When opened via server.py the API is same-origin; when opened as a file, talk to the local server.
+// When opened via app.py / app.js the API is same-origin; when opened as a file, talk to the local server.
 const API = location.protocol.startsWith('http') ? '' : 'http://localhost:8000';
 const MONTHS = [['January','มกราคม'],['February','กุมภาพันธ์'],['March','มีนาคม'],['April','เมษายน'],['May','พฤษภาคม'],['June','มิถุนายน'],['July','กรกฎาคม'],['August','สิงหาคม'],['September','กันยายน'],['October','ตุลาคม'],['November','พฤศจิกายน'],['December','ธันวาคม']];
 const $ = id => document.getElementById(id);
@@ -131,7 +131,7 @@ function setStatus(msg, isError=false){ el.status.textContent = msg; el.status.c
 async function api(path, opts){
   let res;
   try { res = await fetch(API + path, opts); }
-  catch { throw new Error('Cannot reach the local server. Start it with start.bat (or "python server.py") and open http://localhost:8000'); }
+  catch { throw new Error('Cannot reach the local server. Start it with "python app.py" or "node app.js" and open http://localhost:8000'); }
   const text = await res.text();
   let json; try { json = JSON.parse(text); } catch { json = null; }
   if (!res.ok) throw new Error((json && (json.error || json.message || json.title)) || `HTTP ${res.status}: ${text.slice(0,200)}`);

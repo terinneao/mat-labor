@@ -10,7 +10,7 @@ Serves index.html and forwards requests to the TPSO open API:
 The browser cannot call the TPSO API directly (no CORS headers), so this
 small proxy is needed. Uses only the Python standard library.
 
-Usage:  python server.py [--port 8000] [--no-browser] [--insecure]
+Usage:  python app.py [--port 8000] [--no-browser] [--insecure]
 """
 import argparse
 import json
@@ -71,7 +71,7 @@ def fetch(method, url, body=None):
     except URLError as e:
         msg = f"Could not reach {url.split('/')[2]}: {e.reason}"
         if isinstance(e.reason, ssl.SSLError):
-            msg += " (try: python server.py --insecure)"
+            msg += " (try: python app.py --insecure)"
         return 502, json.dumps({"error": msg}).encode()
     except Exception as e:  # timeouts etc.
         return 502, json.dumps({"error": f"Could not reach {url.split('/')[2]}: {e}"}).encode()
@@ -103,7 +103,7 @@ class Handler(BaseHTTPRequestHandler):
                 with open(os.path.join(HERE, PAGES[path]), "rb") as f:
                     self._send(200, f.read(), "text/html; charset=utf-8")
             except OSError:
-                self._json_error(404, f"{PAGES[path]} not found next to server.py")
+                self._json_error(404, f"{PAGES[path]} not found next to app.py")
         elif path == "/api/master":
             self._send(*cached_get(UPSTREAM + "/Month/MasterData", 3600))
         elif path == "/api/w480.pdf":
@@ -147,8 +147,9 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     global SSL_CTX
     ap = argparse.ArgumentParser(description="TPSO material price viewer")
-    ap.add_argument("--port", type=int, default=8000)
-    ap.add_argument("--host", default="127.0.0.1")
+    hosted = bool(os.environ.get("PORT"))  # e.g. on Render: listen on all interfaces on exactly $PORT
+    ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8000)))
+    ap.add_argument("--host", default="0.0.0.0" if hosted else "127.0.0.1")
     ap.add_argument("--no-browser", action="store_true", help="do not open the browser")
     ap.add_argument("--insecure", action="store_true",
                     help="skip HTTPS certificate checks (only if TPSO's certificate fails to verify)")
@@ -157,7 +158,7 @@ def main():
         SSL_CTX = ssl._create_unverified_context()
 
     httpd = None
-    for port in range(args.port, args.port + 11):
+    for port in range(args.port, args.port + (1 if hosted else 11)):
         try:
             httpd = ThreadingHTTPServer((args.host, port), Handler)
             break
@@ -169,7 +170,7 @@ def main():
     print(f"TPSO material price viewer running at {url}")
     print(f"  Labor rates (W.480): {url}labor.html")
     print("Press Ctrl+C to stop.")
-    if not args.no_browser:
+    if not args.no_browser and not hosted:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:
         httpd.serve_forever()
